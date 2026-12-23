@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="./snowflake-icon.png" type="image/png">
+  <title>Paper Snowflake · HTML demo</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #24292c; background: #e9eee9; font: 16px/1.5 system-ui, sans-serif; }
+    main { max-width: 1070px; margin: auto; padding: 24px 16px 40px; }
+    h1 { font-size: 1.3rem; margin: 0 0 6px; }
+    p { margin: 8px 0 14px; }
+    details { margin: 12px 0; }
+    summary { cursor: pointer; }
+    #narrow:checked ~ #demo-paper { max-width: 360px; margin-inline: auto; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Paper Snowflake on a sample site</h1>
+    <input id="narrow" type="checkbox">
+    <label for="narrow">Narrow container</label>
+    <details>
+      <summary>Open a section on the host page</summary>
+      <p>This text belongs to the host page.</p>
+    </details>
+    <div id="demo-paper"></div>
+    <p id="receipt" role="status">Waiting for the paper to unfold.</p>
+  </main>
+  <script>
+    document.addEventListener('new-year-paper:unfolded', event => {
+      document.getElementById('receipt').textContent = 'The host received a snowflake with ' + event.detail.arms + ' arms.'
+    })
+  </script>
+  <script defer src="./new-year-paper-snowflake.js" data-target="#demo-paper"></script>
+</body>
+</html>

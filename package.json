@@ -1,0 +1,32 @@
+{
+  "name": "react-new-year-paper-snowflake-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Cut, unfold, and share symmetrical New Year paper snowflakes as editable SVGs or an embeddable widget.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "preview": "vite preview",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "lucide-react": "1.62.0",
+    "polygon-clipping": "0.15.7",
+    "react": "19.2.4",
+    "react-dom": "19.2.4"
+  },
+  "devDependencies": {
+    "@types/node": "22.19.17",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "6.0.1",
+    "typescript": "5.9.3",
+    "vite": "8.3.8"
+  }
+}

@@ -1,0 +1,102 @@
+@font-face {
+  font-family: Inter;
+  src: url('/fonts/inter-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  font: 400 1rem / 1.48 Inter, system-ui, sans-serif;
+  color: #17264a;
+  color-scheme: light;
+  background: #eaf2fe;
+  --surface: #fffcf6;
+  --border: #bbcae0;
+  --muted: #435779;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; min-width: 280px; min-height: 100vh; background: radial-gradient(ellipse at 70% 0%, #fbfdff, #e6effc 100%); }
+button, select, input, textarea { font: inherit; }
+button { cursor: pointer; color: inherit; }
+button:disabled { opacity: .53; cursor: default; }
+button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid #d24625; outline-offset: 3px; }
+h1, h2, p { margin: 0; }
+[hidden] { display: none !important; }
+
+.topbar { background: #f9fcff; border-bottom: 1px solid #ccdaef; }
+.topbar-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  max-width: 1350px;
+  min-height: 66px;
+  margin-inline: auto;
+  padding: 10px clamp(13px, 3.1vw, 40px);
+}
+.brand { display: flex; align-items: center; gap: 9px; white-space: nowrap; }
+.brand-mark { width: 35px; height: 35px; display: grid; place-items: center; border-radius: 8px; color: #fffaf0; background: linear-gradient(140deg, #3267da, #1d46a5); }
+.brand h1 { font-size: .99rem; font-weight: 800; letter-spacing: -.025em; }
+.brand h1 span { color: #4a5d7a; font-weight: 600; }
+.top-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.button, .icon-button {
+  min-height: 37px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 6px 11px;
+  background: #feffff;
+  font-size: .875rem;
+  font-weight: 690;
+}
+.button.quiet { background: transparent; }
+.button:hover:not(:disabled), .icon-button:hover:not(:disabled) { border-color: #7093cf; background: #e9f1ff; }
+.button.primary { background: #bd3b1e; color: #fff; border-color: #a7341b; }
+.button.primary:hover:not(:disabled) { background: #ac3218; }
+.icon-button { min-width: 36px; width: 36px; padding-inline: 0; }
+.workspace { max-width: 1350px; margin-inline: auto; padding: 18px clamp(13px, 3.1vw, 40px) 25px; }
+
+.dialog {
+  width: min(94vw, 610px);
+  max-width: none;
+  max-height: 93dvh;
+  padding: 0;
+  background: #f8fbff;
+  color: #17264a;
+  border: 1px solid #8da7d1;
+  border-radius: 10px;
+  box-shadow: 0 22px 65px #0c193e82;
+}
+.dialog.wide { width: min(95vw, 1080px); }
+.dialog::backdrop { background: #10254d96; }
+.dialog-header { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 12px 15px; border-bottom: 1px solid #c8d7eb; }
+.dialog-header h2 { font-size: 1.13rem; }
+.dialog-header .icon-button { min-height: 32px; width: 32px; min-width: 32px; }
+.dialog-body { display: grid; gap: 12px; padding: 15px; }
+.dialog-body > p, .muted, .test-toolbar p { color: var(--muted); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.check, .dialog-actions, .test-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.check input { accent-color: #2555ba; width: 16px; height: 16px; }
+.field { min-width: 0; display: grid; gap: 5px; font-size: .9rem; font-weight: 650; }
+.field input, .field textarea {
+  min-width: 0; width: 100%; padding: 6px 8px; min-height: 37px;
+  border: 1px solid var(--border); border-radius: 6px; background: #fff; color: #17264a; font-weight: 470;
+}
+.field textarea { resize: vertical; }
+.field .code { color: #203d74; font-family: ui-monospace, monospace; overflow-wrap: anywhere; }
+.test-toolbar { justify-content: space-between; }
+.test-frame { display: block; width: 100%; height: min(68dvh, 760px); border: 1px solid #adc1df; border-radius: 7px; background: #e9eee9; }
+.error { padding: 7px 10px; border-radius: 6px; font-size: .875rem; background: #fce9e5; color: #8d2716 !important; }
+@media (max-width: 600px) {
+  .workspace { padding-top: 13px; }
+  .topbar-inner { padding-block: 8px; }
+  .top-actions .button { padding-inline: 6px; gap: 4px; font-size: .82rem; }
+  .top-actions .button svg { width: 15px; }
+  .top-actions .icon-button { min-width: 32px; width: 32px; }
+  .pair { grid-template-columns: minmax(0, 1fr); }
+}
